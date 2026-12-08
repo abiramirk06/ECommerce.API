@@ -1,6 +1,55 @@
-﻿namespace ECommerce.API.Services
+﻿
+using ECommerce.API.Models;
+using ECommerce.API.Repositories;
+
+namespace ECommerce.API.Services;
+
+public class CategoryService : ICategoryService
 {
-    public class CategoryService
+    private readonly ICategoryRepository _repository;
+
+    public CategoryService(ICategoryRepository repository)
     {
+        _repository = repository;
+    }
+
+    public async Task<List<Category>> GetAllCategoriesAsync()
+    {
+        return await _repository.GetAllAsync();
+    }
+
+    public async Task<Category?> GetCategoryByIdAsync(int id)
+    {
+        return await _repository.GetByIdAsync(id);
+    }
+
+    public async Task<Category> CreateCategoryAsync(Category category)
+    {
+        return await _repository.AddAsync(category);
+    }
+
+    public async Task<bool> UpdateCategoryAsync(int id, Category category)
+    {
+        var existing = await _repository.GetByIdAsync(id);
+
+        if (existing == null)
+            return false;
+
+        existing.CategoryName = category.CategoryName;
+        existing.Description = category.Description;
+
+        await _repository.UpdateAsync(existing);
+        return true;
+    }
+
+    public async Task<bool> DeleteCategoryAsync(int id)
+    {
+        var existing = await _repository.GetByIdAsync(id);
+
+        if (existing == null)
+            return false;
+
+        await _repository.DeleteAsync(existing);
+        return true;
     }
 }

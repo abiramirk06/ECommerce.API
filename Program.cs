@@ -1,6 +1,8 @@
 
 using ECommerce.API.Data;
 using Microsoft.EntityFrameworkCore;
+using ECommerce.API.Repositories;
+using ECommerce.API.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,6 +18,9 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 // Build application
 var app = builder.Build();
+
+builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
+builder.Services.AddScoped<ICategoryService, CategoryService>();
 
 // Configure middleware
 if (app.Environment.IsDevelopment())
