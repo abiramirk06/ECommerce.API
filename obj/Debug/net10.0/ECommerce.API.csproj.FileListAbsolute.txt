@@ -212,4 +212,3 @@ C:\Users\R. ABIRAMI\Desktop\ECommerce.API\ECommerce.API\obj\Debug\net10.0\refint
 C:\Users\R. ABIRAMI\Desktop\ECommerce.API\ECommerce.API\obj\Debug\net10.0\ECommerce.API.pdb
 C:\Users\R. ABIRAMI\Desktop\ECommerce.API\ECommerce.API\obj\Debug\net10.0\ECommerce.API.genruntimeconfig.cache
 C:\Users\R. ABIRAMI\Desktop\ECommerce.API\ECommerce.API\obj\Debug\net10.0\ref\ECommerce.API.dll
-C:\Users\R. ABIRAMI\Desktop\ECommerce.API\ECommerce.API\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
