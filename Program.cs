@@ -1,8 +1,12 @@
 
 using ECommerce.API.Data;
+using ECommerce.API.Models;
 using ECommerce.API.Repositories;
 using ECommerce.API.Services;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,6 +26,11 @@ builder.Services.AddScoped<ICategoryService, CategoryService>();
 // Register Product dependencies
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
 builder.Services.AddScoped<IProductService, ProductService>();
+
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IUserService, UserService>();
+
+builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 
 // Build application
 var app = builder.Build();
