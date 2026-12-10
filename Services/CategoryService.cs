@@ -25,6 +25,15 @@ public class CategoryService : ICategoryService
 
     public async Task<Category> CreateCategoryAsync(Category category)
     {
+        bool exists = await _repository.ExistsByNameAsync(
+            category.CategoryName);
+
+        if (exists)
+        {
+            throw new InvalidOperationException(
+                "A category with this name already exists.");
+        }
+
         return await _repository.AddAsync(category);
     }
 
@@ -35,10 +44,21 @@ public class CategoryService : ICategoryService
         if (existing == null)
             return false;
 
+        bool duplicateExists = await _repository.ExistsByNameAsync(
+            category.CategoryName,
+            id);
+
+        if (duplicateExists)
+        {
+            throw new InvalidOperationException(
+                "Another category with this name already exists.");
+        }
+
         existing.CategoryName = category.CategoryName;
         existing.Description = category.Description;
 
         await _repository.UpdateAsync(existing);
+
         return true;
     }
 
@@ -50,6 +70,7 @@ public class CategoryService : ICategoryService
             return false;
 
         await _repository.DeleteAsync(existing);
+
         return true;
     }
 }

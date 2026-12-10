@@ -46,4 +46,12 @@ public class ProductRepository : IProductRepository
         _context.Products.Remove(product);
         await _context.SaveChangesAsync();
     }
+
+    public async Task<bool> CategoryExistsAsync(int categoryId)
+    {
+        return await _context.Categories
+            .AnyAsync(c => c.CategoryId == categoryId);
+    }
+
+
 }

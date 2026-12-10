@@ -42,4 +42,14 @@ public class CategoryRepository : ICategoryRepository
         _context.Categories.Remove(category);
         await _context.SaveChangesAsync();
     }
+
+    public async Task<bool> ExistsByNameAsync(
+        string categoryName,
+        int? excludeCategoryId = null)
+    {
+        return await _context.Categories.AnyAsync(c =>
+            c.CategoryName == categoryName &&
+            (!excludeCategoryId.HasValue ||
+             c.CategoryId != excludeCategoryId.Value));
+    }
 }

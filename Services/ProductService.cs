@@ -25,22 +25,33 @@ public class ProductService : IProductService
 
     public async Task<Product> CreateProductAsync(Product product)
     {
+        bool categoryExists = await _repository.CategoryExistsAsync(product.CategoryId);
+
+        if (!categoryExists)
+            throw new InvalidOperationException("The selected category does not exist.");
+
         return await _repository.AddAsync(product);
     }
 
     public async Task<bool> UpdateProductAsync(int id, Product product)
     {
-        var existing = await _repository.GetByIdAsync(id);
+        var existingProduct = await _repository.GetByIdAsync(id);
 
-        if (existing == null)
+        if (existingProduct == null)
             return false;
 
-        existing.ProductName = product.ProductName;
-        existing.Description = product.Description;
-        existing.Price = product.Price;
-        existing.CategoryId = product.CategoryId;
+        bool categoryExists = await _repository.CategoryExistsAsync(product.CategoryId);
 
-        await _repository.UpdateAsync(existing);
+        if (!categoryExists)
+            throw new InvalidOperationException("The selected category does not exist.");
+
+        existingProduct.ProductName = product.ProductName;
+        existingProduct.Description = product.Description;
+        existingProduct.Price = product.Price;
+        existingProduct.CategoryId = product.CategoryId;
+
+        await _repository.UpdateAsync(existingProduct);
+
         return true;
     }
 
@@ -54,4 +65,6 @@ public class ProductService : IProductService
         await _repository.DeleteAsync(existing);
         return true;
     }
+
+
 }

@@ -1,4 +1,5 @@
 ﻿
+using ECommerce.API.DTOs;
 using ECommerce.API.Models;
 using ECommerce.API.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -16,13 +17,23 @@ public class CategoryController : ControllerBase
         _categoryService = categoryService;
     }
 
+    // GET: api/Category
     [HttpGet]
     public async Task<IActionResult> GetAll()
     {
         var categories = await _categoryService.GetAllCategoriesAsync();
-        return Ok(categories);
+
+        var response = categories.Select(c => new CategoryResponseDto
+        {
+            CategoryId = c.CategoryId,
+            CategoryName = c.CategoryName,
+            Description = c.Description
+        });
+
+        return Ok(response);
     }
 
+    // GET: api/Category/1
     [HttpGet("{id}")]
     public async Task<IActionResult> GetById(int id)
     {
@@ -31,24 +42,53 @@ public class CategoryController : ControllerBase
         if (category == null)
             return NotFound(new { message = "Category not found" });
 
-        return Ok(category);
+        var response = new CategoryResponseDto
+        {
+            CategoryId = category.CategoryId,
+            CategoryName = category.CategoryName,
+            Description = category.Description
+        };
+
+        return Ok(response);
     }
 
+    // POST: api/Category
     [HttpPost]
-    public async Task<IActionResult> Create(Category category)
+    public async Task<IActionResult> Create(CreateCategoryDto dto)
     {
+        var category = new Category
+        {
+            CategoryName = dto.CategoryName,
+            Description = dto.Description
+        };
+
         var created = await _categoryService.CreateCategoryAsync(category);
+
+        var response = new CategoryResponseDto
+        {
+            CategoryId = created.CategoryId,
+            CategoryName = created.CategoryName,
+            Description = created.Description
+        };
 
         return CreatedAtAction(
             nameof(GetById),
             new { id = created.CategoryId },
-            created
+            response
         );
     }
 
+    // PUT: api/Category/1
     [HttpPut("{id}")]
-    public async Task<IActionResult> Update(int id, Category category)
+    public async Task<IActionResult> Update(int id, UpdateCategoryDto dto)
     {
+        var category = new Category
+        {
+            CategoryId = id,
+            CategoryName = dto.CategoryName,
+            Description = dto.Description
+        };
+
         var updated = await _categoryService.UpdateCategoryAsync(id, category);
 
         if (!updated)
@@ -57,6 +97,7 @@ public class CategoryController : ControllerBase
         return Ok(new { message = "Category updated successfully" });
     }
 
+    // DELETE: api/Category/1
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(int id)
     {

@@ -1,4 +1,5 @@
 ﻿
+using ECommerce.API.DTOs;
 using ECommerce.API.Models;
 using ECommerce.API.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -20,7 +21,18 @@ public class ProductController : ControllerBase
     public async Task<IActionResult> GetAll()
     {
         var products = await _productService.GetAllProductsAsync();
-        return Ok(products);
+
+        var response = products.Select(p => new ProductResponseDto
+        {
+            ProductId = p.ProductId,
+            ProductName = p.ProductName,
+            Description = p.Description,
+            Price = p.Price,
+            CategoryId = p.CategoryId,
+            CategoryName = p.Category?.CategoryName
+        });
+
+        return Ok(response);
     }
 
     [HttpGet("{id}")]
@@ -31,30 +43,78 @@ public class ProductController : ControllerBase
         if (product == null)
             return NotFound(new { message = "Product not found" });
 
-        return Ok(product);
+        var response = new ProductResponseDto
+        {
+            ProductId = product.ProductId,
+            ProductName = product.ProductName,
+            Description = product.Description,
+            Price = product.Price,
+            CategoryId = product.CategoryId,
+            CategoryName = product.Category?.CategoryName
+        };
+
+        return Ok(response);
     }
 
     [HttpPost]
-    public async Task<IActionResult> Create(Product product)
+    public async Task<IActionResult> Create(CreateProductDto dto)
     {
-        var created = await _productService.CreateProductAsync(product);
+        var product = new Product
+        {
+            ProductName = dto.ProductName,
+            Description = dto.Description,
+            Price = dto.Price,
+            CategoryId = dto.CategoryId
+        };
 
-        return CreatedAtAction(
-            nameof(GetById),
-            new { id = created.ProductId },
-            created
-        );
+        try
+        {
+            var created = await _productService.CreateProductAsync(product);
+
+            var response = new ProductResponseDto
+            {
+                ProductId = created.ProductId,
+                ProductName = created.ProductName,
+                Description = created.Description,
+                Price = created.Price,
+                CategoryId = created.CategoryId,
+                CategoryName = created.Category?.CategoryName
+            };
+
+            return CreatedAtAction(nameof(GetById),
+                new { id = created.ProductId }, response);
+        }
+        catch (InvalidOperationException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
     }
 
     [HttpPut("{id}")]
-    public async Task<IActionResult> Update(int id, Product product)
+    public async Task<IActionResult> Update(int id, UpdateProductDto dto)
     {
-        var updated = await _productService.UpdateProductAsync(id, product);
+        var product = new Product
+        {
+            ProductId = id,
+            ProductName = dto.ProductName,
+            Description = dto.Description,
+            Price = dto.Price,
+            CategoryId = dto.CategoryId
+        };
 
-        if (!updated)
-            return NotFound(new { message = "Product not found" });
+        try
+        {
+            var updated = await _productService.UpdateProductAsync(id, product);
 
-        return Ok(new { message = "Product updated successfully" });
+            if (!updated)
+                return NotFound(new { message = "Product not found" });
+
+            return Ok(new { message = "Product updated successfully" });
+        }
+        catch (InvalidOperationException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
     }
 
     [HttpDelete("{id}")]
