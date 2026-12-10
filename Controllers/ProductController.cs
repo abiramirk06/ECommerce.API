@@ -30,9 +30,10 @@ public class ProductController : ControllerBase
             Price = p.Price,
             CategoryId = p.CategoryId,
             CategoryName = p.Category?.CategoryName
-        });
+        }).ToList();
 
-        return Ok(response);
+        return Ok(ApiResponseHelper.Success(
+            response, "Products retrieved successfully"));
     }
 
     [HttpGet("{id}")]
@@ -41,7 +42,8 @@ public class ProductController : ControllerBase
         var product = await _productService.GetProductByIdAsync(id);
 
         if (product == null)
-            return NotFound(new { message = "Product not found" });
+            return NotFound(ApiResponseHelper.Failure<ProductResponseDto>(
+                "Product not found"));
 
         var response = new ProductResponseDto
         {
@@ -53,7 +55,8 @@ public class ProductController : ControllerBase
             CategoryName = product.Category?.CategoryName
         };
 
-        return Ok(response);
+        return Ok(ApiResponseHelper.Success(
+            response, "Product retrieved successfully"));
     }
 
     [HttpPost]
@@ -81,12 +84,16 @@ public class ProductController : ControllerBase
                 CategoryName = created.Category?.CategoryName
             };
 
-            return CreatedAtAction(nameof(GetById),
-                new { id = created.ProductId }, response);
+            return CreatedAtAction(
+                nameof(GetById),
+                new { id = created.ProductId },
+                ApiResponseHelper.Success(
+                    response, "Product created successfully"));
         }
         catch (InvalidOperationException ex)
         {
-            return BadRequest(new { message = ex.Message });
+            return BadRequest(ApiResponseHelper.Failure<ProductResponseDto>(
+                ex.Message));
         }
     }
 
@@ -107,13 +114,15 @@ public class ProductController : ControllerBase
             var updated = await _productService.UpdateProductAsync(id, product);
 
             if (!updated)
-                return NotFound(new { message = "Product not found" });
+                return NotFound(ApiResponseHelper.Failure<object>(
+                    "Product not found"));
 
-            return Ok(new { message = "Product updated successfully" });
+            return Ok(ApiResponseHelper.Success<object>(
+                null, "Product updated successfully"));
         }
         catch (InvalidOperationException ex)
         {
-            return BadRequest(new { message = ex.Message });
+            return BadRequest(ApiResponseHelper.Failure<object>(ex.Message));
         }
     }
 
@@ -123,8 +132,10 @@ public class ProductController : ControllerBase
         var deleted = await _productService.DeleteProductAsync(id);
 
         if (!deleted)
-            return NotFound(new { message = "Product not found" });
+            return NotFound(ApiResponseHelper.Failure<object>(
+                "Product not found"));
 
-        return Ok(new { message = "Product deleted successfully" });
+        return Ok(ApiResponseHelper.Success<object>(
+            null, "Product deleted successfully"));
     }
 }

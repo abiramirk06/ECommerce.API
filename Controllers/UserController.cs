@@ -34,9 +34,10 @@ public class UserController : ControllerBase
             Email = user.Email,
             Role = user.Role,
             IsActive = user.IsActive
-        });
+        }).ToList();
 
-        return Ok(response);
+        return Ok(ApiResponseHelper.Success(
+            response, "Users retrieved successfully"));
     }
 
     [HttpGet("{id}")]
@@ -45,26 +46,30 @@ public class UserController : ControllerBase
         var user = await _userService.GetUserByIdAsync(id);
 
         if (user == null)
-            return NotFound(new { message = "User not found" });
+            return NotFound(ApiResponseHelper.Failure<UserResponseDto>(
+                "User not found"));
 
-        return Ok(new UserResponseDto
+        var response = new UserResponseDto
         {
             UserId = user.UserId,
             Name = user.Name,
             Email = user.Email,
             Role = user.Role,
             IsActive = user.IsActive
-        });
+        };
+
+        return Ok(ApiResponseHelper.Success(
+            response, "User retrieved successfully"));
     }
 
     [HttpPost]
     public async Task<IActionResult> Create(CreateUserDto dto)
     {
-        var existingUser =
-            await _userService.GetUserByEmailAsync(dto.Email);
+        var existingUser = await _userService.GetUserByEmailAsync(dto.Email);
 
         if (existingUser != null)
-            return Conflict(new { message = "Email already registered" });
+            return Conflict(ApiResponseHelper.Failure<UserResponseDto>(
+                "Email already registered"));
 
         var user = new User
         {
@@ -79,38 +84,48 @@ public class UserController : ControllerBase
 
         var created = await _userService.CreateUserAsync(user);
 
+        var response = new UserResponseDto
+        {
+            UserId = created.UserId,
+            Name = created.Name,
+            Email = created.Email,
+            Role = created.Role,
+            IsActive = created.IsActive
+        };
+
         return CreatedAtAction(
             nameof(GetById),
             new { id = created.UserId },
-            new UserResponseDto
-            {
-                UserId = created.UserId,
-                Name = created.Name,
-                Email = created.Email,
-                Role = created.Role,
-                IsActive = created.IsActive
-            });
+            ApiResponseHelper.Success(
+                response, "User created successfully"));
     }
 
     [HttpPut("{id}")]
-    public async Task<IActionResult> Update(
-        int id, UpdateUserDto dto)
+    public async Task<IActionResult> Update(int id, UpdateUserDto dto)
     {
         var existingUser = await _userService.GetUserByIdAsync(id);
 
         if (existingUser == null)
-            return NotFound(new { message = "User not found" });
+            return NotFound(ApiResponseHelper.Failure<object>(
+                "User not found"));
+
+        var emailUser = await _userService.GetUserByEmailAsync(dto.Email);
+
+        if (emailUser != null && emailUser.UserId != id)
+            return Conflict(ApiResponseHelper.Failure<object>(
+                "Email already registered"));
 
         existingUser.Name = dto.Name;
         existingUser.Email = dto.Email;
 
-        var updated = await _userService.UpdateUserAsync(
-            id, existingUser);
+        var updated = await _userService.UpdateUserAsync(id, existingUser);
 
         if (!updated)
-            return NotFound();
+            return NotFound(ApiResponseHelper.Failure<object>(
+                "User not found"));
 
-        return Ok(new { message = "User updated successfully" });
+        return Ok(ApiResponseHelper.Success<object>(
+            null, "User updated successfully"));
     }
 
     [HttpDelete("{id}")]
@@ -119,8 +134,10 @@ public class UserController : ControllerBase
         var deleted = await _userService.DeleteUserAsync(id);
 
         if (!deleted)
-            return NotFound(new { message = "User not found" });
+            return NotFound(ApiResponseHelper.Failure<object>(
+                "User not found"));
 
-        return Ok(new { message = "User deleted successfully" });
+        return Ok(ApiResponseHelper.Success<object>(
+            null, "User deleted successfully"));
     }
 }

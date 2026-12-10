@@ -17,7 +17,6 @@ public class CategoryController : ControllerBase
         _categoryService = categoryService;
     }
 
-    // GET: api/Category
     [HttpGet]
     public async Task<IActionResult> GetAll()
     {
@@ -28,19 +27,20 @@ public class CategoryController : ControllerBase
             CategoryId = c.CategoryId,
             CategoryName = c.CategoryName,
             Description = c.Description
-        });
+        }).ToList();
 
-        return Ok(response);
+        return Ok(ApiResponseHelper.Success(
+            response, "Categories retrieved successfully"));
     }
 
-    // GET: api/Category/1
     [HttpGet("{id}")]
     public async Task<IActionResult> GetById(int id)
     {
         var category = await _categoryService.GetCategoryByIdAsync(id);
 
         if (category == null)
-            return NotFound(new { message = "Category not found" });
+            return NotFound(ApiResponseHelper.Failure<CategoryResponseDto>(
+                "Category not found"));
 
         var response = new CategoryResponseDto
         {
@@ -49,10 +49,10 @@ public class CategoryController : ControllerBase
             Description = category.Description
         };
 
-        return Ok(response);
+        return Ok(ApiResponseHelper.Success(
+            response, "Category retrieved successfully"));
     }
 
-    // POST: api/Category
     [HttpPost]
     public async Task<IActionResult> Create(CreateCategoryDto dto)
     {
@@ -62,23 +62,30 @@ public class CategoryController : ControllerBase
             Description = dto.Description
         };
 
-        var created = await _categoryService.CreateCategoryAsync(category);
-
-        var response = new CategoryResponseDto
+        try
         {
-            CategoryId = created.CategoryId,
-            CategoryName = created.CategoryName,
-            Description = created.Description
-        };
+            var created = await _categoryService.CreateCategoryAsync(category);
 
-        return CreatedAtAction(
-            nameof(GetById),
-            new { id = created.CategoryId },
-            response
-        );
+            var response = new CategoryResponseDto
+            {
+                CategoryId = created.CategoryId,
+                CategoryName = created.CategoryName,
+                Description = created.Description
+            };
+
+            return CreatedAtAction(
+                nameof(GetById),
+                new { id = created.CategoryId },
+                ApiResponseHelper.Success(
+                    response, "Category created successfully"));
+        }
+        catch (InvalidOperationException ex)
+        {
+            return Conflict(ApiResponseHelper.Failure<CategoryResponseDto>(
+                ex.Message));
+        }
     }
 
-    // PUT: api/Category/1
     [HttpPut("{id}")]
     public async Task<IActionResult> Update(int id, UpdateCategoryDto dto)
     {
@@ -89,23 +96,33 @@ public class CategoryController : ControllerBase
             Description = dto.Description
         };
 
-        var updated = await _categoryService.UpdateCategoryAsync(id, category);
+        try
+        {
+            var updated = await _categoryService.UpdateCategoryAsync(id, category);
 
-        if (!updated)
-            return NotFound(new { message = "Category not found" });
+            if (!updated)
+                return NotFound(ApiResponseHelper.Failure<object>(
+                    "Category not found"));
 
-        return Ok(new { message = "Category updated successfully" });
+            return Ok(ApiResponseHelper.Success<object>(
+                null, "Category updated successfully"));
+        }
+        catch (InvalidOperationException ex)
+        {
+            return Conflict(ApiResponseHelper.Failure<object>(ex.Message));
+        }
     }
 
-    // DELETE: api/Category/1
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(int id)
     {
         var deleted = await _categoryService.DeleteCategoryAsync(id);
 
         if (!deleted)
-            return NotFound(new { message = "Category not found" });
+            return NotFound(ApiResponseHelper.Failure<object>(
+                "Category not found"));
 
-        return Ok(new { message = "Category deleted successfully" });
+        return Ok(ApiResponseHelper.Success<object>(
+            null, "Category deleted successfully"));
     }
 }
