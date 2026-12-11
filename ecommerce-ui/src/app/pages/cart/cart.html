@@ -1,0 +1,104 @@
+
+<section class="cart-page">
+
+  <h1>Shopping Cart</h1>
+  <p class="subtitle">Review your selected products.</p>
+
+  @if (cartItems.length === 0) {
+
+    <div class="empty-cart">
+      <div class="cart-icon">🛒</div>
+      <h2>Your cart is empty</h2>
+      <p>You haven't added any products yet.</p>
+
+      <a routerLink="/products" class="shop-button">
+        Continue Shopping
+      </a>
+    </div>
+
+  } @else {
+
+    <div class="cart-layout">
+
+      <div class="cart-items">
+
+        @for (item of cartItems; track item.product.productId) {
+
+          <div class="cart-item">
+
+            <div class="item-image">🛍️</div>
+
+            <div class="item-details">
+              <h3>{{ item.product.productName }}</h3>
+
+              <p>
+                {{ item.product.price | currency:'INR':'symbol':'1.2-2' }}
+              </p>
+
+              <button
+                class="remove-button"
+                (click)="removeItem(item.product.productId)">
+                Remove
+              </button>
+            </div>
+
+            <div class="quantity-control">
+              <button (click)="decreaseQuantity(item)">−</button>
+
+              <span>{{ item.quantity }}</span>
+
+              <button (click)="increaseQuantity(item)">+</button>
+            </div>
+
+            <strong class="item-total">
+              {{ item.product.price * item.quantity |
+                 currency:'INR':'symbol':'1.2-2' }}
+            </strong>
+
+          </div>
+
+        }
+
+        <button class="clear-button" (click)="clearCart()">
+          Clear Cart
+        </button>
+
+      </div>
+
+      <div class="order-summary">
+
+        <h2>Order Summary</h2>
+
+        <div class="summary-row">
+          <span>Items</span>
+          <span>{{ cartItems.length }}</span>
+        </div>
+
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span>{{ total | currency:'INR':'symbol':'1.2-2' }}</span>
+        </div>
+
+        <div class="summary-row">
+          <span>Delivery</span>
+          <span>Free</span>
+        </div>
+
+        <hr>
+
+        <div class="summary-total">
+          <span>Total</span>
+          <strong>{{ total | currency:'INR':'symbol':'1.2-2' }}</strong>
+        </div>
+
+        <a routerLink="/checkout" class="checkout-button">
+          Proceed to Checkout
+        </a>
+
+      </div>
+
+    </div>
+
+  }
+
+</section>

@@ -22,4 +22,6 @@ public class Product
 
     // Navigation property
     public Category? Category { get; set; }
+
+    public int StockQuantity { get; set; }
 }

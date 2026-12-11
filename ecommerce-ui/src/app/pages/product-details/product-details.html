@@ -1,0 +1,52 @@
+
+<section class="details-page">
+
+  <a routerLink="/products" class="back-link">
+    ← Back to Products
+  </a>
+
+  @if (loading) {
+    <div class="message">Loading product details...</div>
+  }
+
+  @if (errorMessage) {
+    <div class="error-message">{{ errorMessage }}</div>
+  }
+
+  @if (product) {
+    <div class="details-card">
+
+      <div class="details-image">
+        <span>🛍️</span>
+      </div>
+
+      <div class="details-content">
+
+        <span class="category">
+          {{ product.categoryName || 'General' }}
+        </span>
+
+        <h1>{{ product.productName }}</h1>
+
+        <p class="description">
+          {{ product.description || 'No description available.' }}
+        </p>
+
+        <div class="price">
+          {{ product.price | currency:'INR':'symbol':'1.2-2' }}
+        </div>
+
+        <div class="product-meta">
+          <p><strong>Product ID:</strong> {{ product.productId }}</p>
+          <p><strong>Category:</strong> {{ product.categoryName || 'General' }}</p>
+        </div>
+
+        <button class="cart-button" (click)="addToCart()">
+          Add to Cart
+        </button>
+
+      </div>
+    </div>
+  }
+
+</section>

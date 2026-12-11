@@ -1,0 +1,137 @@
+
+.products-page {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.page-heading {
+  margin-bottom: 30px;
+}
+
+.page-heading h1 {
+  font-size: 32px;
+  color: #172554;
+  margin-bottom: 8px;
+}
+
+.page-heading p {
+  color: #64748b;
+  font-size: 16px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 25px;
+}
+
+.product-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+}
+
+.product-image {
+  height: 180px;
+  background: #eff6ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-image span {
+  font-size: 65px;
+}
+
+.product-info {
+  padding: 18px;
+}
+
+.category {
+  display: inline-block;
+  color: #1d4ed8;
+  background: #dbeafe;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.product-info h3 {
+  color: #172554;
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.description {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 42px;
+}
+
+.product-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  gap: 10px;
+}
+
+.product-bottom strong {
+  color: #15803d;
+  font-size: 17px;
+}
+
+.product-bottom a {
+  background: #172554;
+  color: white;
+  padding: 9px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.product-bottom a:hover {
+  background: #1d4ed8;
+}
+
+.message {
+  text-align: center;
+  padding: 60px 20px;
+  color: #64748b;
+}
+
+.error-message {
+  text-align: center;
+  color: #dc2626;
+  padding: 30px;
+}
+
+.error-message button {
+  display: block;
+  margin: 15px auto;
+  padding: 10px 18px;
+  background: #172554;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .page-heading h1 {
+    font-size: 26px;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+}

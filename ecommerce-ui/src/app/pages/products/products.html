@@ -1,0 +1,67 @@
+
+<section class="products-page">
+
+  <div class="page-heading">
+    <div>
+      <h1>Our Products</h1>
+      <p>Explore our collection and find what you need.</p>
+    </div>
+  </div>
+
+  @if (loading) {
+    <div class="message">
+      <p>Loading products...</p>
+    </div>
+  }
+
+  @if (errorMessage) {
+    <div class="error-message">
+      {{ errorMessage }}
+      <button (click)="loadProducts()">Try Again</button>
+    </div>
+  }
+
+  @if (!loading && !errorMessage && products.length === 0) {
+    <div class="message">
+      <h3>No products available</h3>
+      <p>Please check back later.</p>
+    </div>
+  }
+
+  @if (!loading && products.length > 0) {
+    <div class="product-grid">
+
+      @for (product of products; track product.productId) {
+        <article class="product-card">
+
+          <div class="product-image">
+            <span>🛍️</span>
+          </div>
+
+          <div class="product-info">
+            <span class="category">
+              {{ product.categoryName || 'General' }}
+            </span>
+
+            <h3>{{ product.productName }}</h3>
+
+            <p class="description">
+              {{ product.description || 'No description available.' }}
+            </p>
+
+            <div class="product-bottom">
+              <strong>{{ product.price | currency:'INR':'symbol':'1.2-2' }}</strong>
+
+              <a [routerLink]="['/products', product.productId]">
+                View Details
+              </a>
+            </div>
+          </div>
+
+        </article>
+      }
+
+    </div>
+  }
+
+</section>

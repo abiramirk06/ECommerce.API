@@ -1,0 +1,141 @@
+﻿
+using ECommerce.API.DTOs;
+using ECommerce.API.Models;
+using ECommerce.API.Services;
+using Microsoft.AspNetCore.Mvc;
+
+namespace ECommerce.API.Controllers;
+
+[Route("api/[controller]")]
+[ApiController]
+public class ProductController : ControllerBase
+{
+    private readonly IProductService _productService;
+
+    public ProductController(IProductService productService)
+    {
+        _productService = productService;
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> GetAll()
+    {
+        var products = await _productService.GetAllProductsAsync();
+
+        var response = products.Select(p => new ProductResponseDto
+        {
+            ProductId = p.ProductId,
+            ProductName = p.ProductName,
+            Description = p.Description,
+            Price = p.Price,
+            CategoryId = p.CategoryId,
+            CategoryName = p.Category?.CategoryName
+        }).ToList();
+
+        return Ok(ApiResponseHelper.Success(
+            response, "Products retrieved successfully"));
+    }
+
+    [HttpGet("{id}")]
+    public async Task<IActionResult> GetById(int id)
+    {
+        var product = await _productService.GetProductByIdAsync(id);
+
+        if (product == null)
+            return NotFound(ApiResponseHelper.Failure<ProductResponseDto>(
+                "Product not found"));
+
+        var response = new ProductResponseDto
+        {
+            ProductId = product.ProductId,
+            ProductName = product.ProductName,
+            Description = product.Description,
+            Price = product.Price,
+            CategoryId = product.CategoryId,
+            CategoryName = product.Category?.CategoryName
+        };
+
+        return Ok(ApiResponseHelper.Success(
+            response, "Product retrieved successfully"));
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Create(CreateProductDto dto)
+    {
+        var product = new Product
+        {
+            ProductName = dto.ProductName,
+            Description = dto.Description,
+            Price = dto.Price,
+            CategoryId = dto.CategoryId
+        };
+
+        try
+        {
+            var created = await _productService.CreateProductAsync(product);
+
+            var response = new ProductResponseDto
+            {
+                ProductId = created.ProductId,
+                ProductName = created.ProductName,
+                Description = created.Description,
+                Price = created.Price,
+                CategoryId = created.CategoryId,
+                CategoryName = created.Category?.CategoryName
+            };
+
+            return CreatedAtAction(
+                nameof(GetById),
+                new { id = created.ProductId },
+                ApiResponseHelper.Success(
+                    response, "Product created successfully"));
+        }
+        catch (InvalidOperationException ex)
+        {
+            return BadRequest(ApiResponseHelper.Failure<ProductResponseDto>(
+                ex.Message));
+        }
+    }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> Update(int id, UpdateProductDto dto)
+    {
+        var product = new Product
+        {
+            ProductId = id,
+            ProductName = dto.ProductName,
+            Description = dto.Description,
+            Price = dto.Price,
+            CategoryId = dto.CategoryId
+        };
+
+        try
+        {
+            var updated = await _productService.UpdateProductAsync(id, product);
+
+            if (!updated)
+                return NotFound(ApiResponseHelper.Failure<object>(
+                    "Product not found"));
+
+            return Ok(ApiResponseHelper.Success<object>(
+                null, "Product updated successfully"));
+        }
+        catch (InvalidOperationException ex)
+        {
+            return BadRequest(ApiResponseHelper.Failure<object>(ex.Message));
+        }
+    }
+
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var deleted = await _productService.DeleteProductAsync(id);
+
+        if (!deleted)
+            return NotFound(ApiResponseHelper.Failure<object>(
+                "Product not found"));
+
+        return Ok(ApiResponseHelper.Success<object>(
+            null, "Product deleted successfully"));
+    }
+}
