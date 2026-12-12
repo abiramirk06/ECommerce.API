@@ -1,13 +1,9 @@
-﻿
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace ECommerce.API.DTOs.Orders;
 
 public class CheckoutRequestDto
 {
-    [Range(1, int.MaxValue)]
-    public int UserId { get; set; }
-
     [Required]
     [StringLength(300, MinimumLength = 5)]
     public string DeliveryAddress { get; set; } = string.Empty;

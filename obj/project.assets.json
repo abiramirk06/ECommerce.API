@@ -3821,11 +3821,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\R. ABIRAMI\\Desktop\\ECommerce.API\\ECommerce.API\\ECommerce.API.csproj",
+      "projectUniqueName": "C:\\Users\\R. ABIRAMI\\Desktop\\ECommerce.API\\ECommerce.API.csproj",
       "projectName": "ECommerce.API",
-      "projectPath": "C:\\Users\\R. ABIRAMI\\Desktop\\ECommerce.API\\ECommerce.API\\ECommerce.API.csproj",
+      "projectPath": "C:\\Users\\R. ABIRAMI\\Desktop\\ECommerce.API\\ECommerce.API.csproj",
       "packagesPath": "C:\\Users\\R. ABIRAMI\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\R. ABIRAMI\\Desktop\\ECommerce.API\\ECommerce.API\\obj\\",
+      "outputPath": "C:\\Users\\R. ABIRAMI\\Desktop\\ECommerce.API\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

@@ -3,11 +3,17 @@ using ECommerce.API.DTOs;
 using ECommerce.API.DTOs.Orders;
 using ECommerce.API.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
+using System.Security.Claims;
+
 
 namespace ECommerce.API.Controllers;
 
+
+
 [ApiController]
 [Route("api/[controller]")]
+[Authorize]
 public class OrdersController : ControllerBase
 {
     private readonly IOrderService _orderService;
@@ -23,7 +29,14 @@ public class OrdersController : ControllerBase
     {
         try
         {
-            var result = await _orderService.CheckoutAsync(request);
+            var userIdClaim = User.FindFirstValue(
+    ClaimTypes.NameIdentifier);
+
+            if (!int.TryParse(userIdClaim, out var userId))
+                return Unauthorized();
+
+            var result = await _orderService.CheckoutAsync(
+                request, userId);
 
             return CreatedAtAction(
                 nameof(Checkout),
@@ -43,20 +56,32 @@ public class OrdersController : ControllerBase
         }
     }
 
-
-    [HttpGet("user/{userId}")]
-    public async Task<IActionResult> GetUserOrders(int userId)
+    [HttpGet("my-orders")]
+    public async Task<IActionResult> GetUserOrders()
     {
+        var userIdClaim = User.FindFirstValue(
+            ClaimTypes.NameIdentifier);
+
+        if (!int.TryParse(userIdClaim, out var userId))
+            return Unauthorized();
+
         var orders = await _orderService.GetUserOrdersAsync(userId);
 
         return Ok(ApiResponseHelper.Success(
             orders, "Order history retrieved successfully."));
     }
 
-    [HttpGet("{orderId}/user/{userId}")]
-    public async Task<IActionResult> GetOrderById(int orderId, int userId)
+    [HttpGet("{orderId}")]
+    public async Task<IActionResult> GetOrderById(int orderId)
     {
-        var order = await _orderService.GetOrderByIdAsync(orderId, userId);
+        var userIdClaim = User.FindFirstValue(
+            ClaimTypes.NameIdentifier);
+
+        if (!int.TryParse(userIdClaim, out var userId))
+            return Unauthorized();
+
+        var order = await _orderService.GetOrderByIdAsync(
+            orderId, userId);
 
         if (order == null)
             return NotFound(new
@@ -70,10 +95,15 @@ public class OrdersController : ControllerBase
             order, "Order details retrieved successfully."));
     }
 
-
-    [HttpPut("{orderId}/cancel/{userId}")]
-    public async Task<IActionResult> CancelOrder(int orderId, int userId)
+    [HttpPut("{orderId}/cancel")]
+    public async Task<IActionResult> CancelOrder(int orderId)
     {
+        var userIdClaim = User.FindFirstValue(
+            ClaimTypes.NameIdentifier);
+
+        if (!int.TryParse(userIdClaim, out var userId))
+            return Unauthorized();
+
         try
         {
             await _orderService.CancelOrderAsync(orderId, userId);
@@ -93,7 +123,7 @@ public class OrdersController : ControllerBase
     }
 
 
-
+    [Authorize(Roles = "Admin")]
     [HttpPut("{orderId}/status")]
     public async Task<IActionResult> UpdateOrderStatus(
         int orderId,

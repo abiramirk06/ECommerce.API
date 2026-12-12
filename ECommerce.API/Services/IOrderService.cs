@@ -5,7 +5,8 @@ namespace ECommerce.API.Services;
 
 public interface IOrderService
 {
-    Task<OrderResponseDto> CheckoutAsync(CheckoutRequestDto request);
+    Task<OrderResponseDto> CheckoutAsync(
+    CheckoutRequestDto request, int userId);
 
     Task<List<OrderResponseDto>> GetUserOrdersAsync(int userId);
 

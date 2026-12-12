@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "toi3LCvxarE=",
+  "dgSpecHash": "rISzEww6BCs=",
   "success": true,
-  "projectFilePath": "C:\\Users\\R. ABIRAMI\\Desktop\\ECommerce.API\\ECommerce.API\\ECommerce.API.csproj",
+  "projectFilePath": "C:\\Users\\R. ABIRAMI\\Desktop\\ECommerce.API\\ECommerce.API.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\R. ABIRAMI\\.nuget\\packages\\azure.core\\1.47.1\\azure.core.1.47.1.nupkg.sha512",
     "C:\\Users\\R. ABIRAMI\\.nuget\\packages\\azure.identity\\1.14.2\\azure.identity.1.14.2.nupkg.sha512",

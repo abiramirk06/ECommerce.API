@@ -16,7 +16,7 @@ public class OrderService : IOrderService
     }
 
     public async Task<OrderResponseDto> CheckoutAsync(
-        CheckoutRequestDto request)
+     CheckoutRequestDto request, int userId)
     {
         await using var transaction =
             await _context.Database.BeginTransactionAsync();
@@ -24,8 +24,8 @@ public class OrderService : IOrderService
         try
         {
             var user = await _context.Users
-                .FirstOrDefaultAsync(u =>
-                    u.UserId == request.UserId && u.IsActive);
+    .FirstOrDefaultAsync(u =>
+        u.UserId == userId && u.IsActive);
 
             if (user == null)
                 throw new InvalidOperationException("User not found or inactive.");
@@ -35,7 +35,7 @@ public class OrderService : IOrderService
 
             var order = new Order
             {
-                UserId = request.UserId,
+                UserId = userId,
                 OrderDate = DateTime.UtcNow,
                 DeliveryAddress = request.DeliveryAddress,
                 OrderStatus = "Pending",

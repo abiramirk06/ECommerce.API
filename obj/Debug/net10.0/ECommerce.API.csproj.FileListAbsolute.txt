@@ -212,3 +212,15 @@ C:\Users\R. ABIRAMI\Desktop\ECommerce.API\ECommerce.API\obj\Debug\net10.0\refint
 C:\Users\R. ABIRAMI\Desktop\ECommerce.API\ECommerce.API\obj\Debug\net10.0\ECommerce.API.pdb
 C:\Users\R. ABIRAMI\Desktop\ECommerce.API\ECommerce.API\obj\Debug\net10.0\ECommerce.API.genruntimeconfig.cache
 C:\Users\R. ABIRAMI\Desktop\ECommerce.API\ECommerce.API\obj\Debug\net10.0\ref\ECommerce.API.dll
+C:\Users\R. ABIRAMI\Desktop\ECommerce.API\obj\Debug\net10.0\ECommerce.API.csproj.AssemblyReference.cache
+C:\Users\R. ABIRAMI\Desktop\ECommerce.API\obj\Debug\net10.0\rpswa.dswa.cache.json
+C:\Users\R. ABIRAMI\Desktop\ECommerce.API\obj\Debug\net10.0\ECommerce.API.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\R. ABIRAMI\Desktop\ECommerce.API\obj\Debug\net10.0\ECommerce.API.AssemblyInfoInputs.cache
+C:\Users\R. ABIRAMI\Desktop\ECommerce.API\obj\Debug\net10.0\ECommerce.API.AssemblyInfo.cs
+C:\Users\R. ABIRAMI\Desktop\ECommerce.API\obj\Debug\net10.0\ECommerce.API.csproj.CoreCompileInputs.cache
+C:\Users\R. ABIRAMI\Desktop\ECommerce.API\obj\Debug\net10.0\ECommerce.API.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\R. ABIRAMI\Desktop\ECommerce.API\obj\Debug\net10.0\ECommerce.API.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\R. ABIRAMI\Desktop\ECommerce.API\obj\Debug\net10.0\ECommerce.API.sourcelink.json
+C:\Users\R. ABIRAMI\Desktop\ECommerce.API\obj\Debug\net10.0\ECommerce.API.dll
+C:\Users\R. ABIRAMI\Desktop\ECommerce.API\obj\Debug\net10.0\refint\ECommerce.API.dll
+C:\Users\R. ABIRAMI\Desktop\ECommerce.API\obj\Debug\net10.0\ECommerce.API.pdb
