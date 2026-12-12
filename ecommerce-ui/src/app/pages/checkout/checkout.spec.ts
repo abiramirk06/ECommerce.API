@@ -1,4 +1,12 @@
+
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import {
+  provideHttpClient
+} from '@angular/common/http';
+import {
+  provideHttpClientTesting
+} from '@angular/common/http/testing';
 
 import { Checkout } from './checkout';
 
@@ -9,14 +17,25 @@ describe('Checkout', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Checkout],
+      providers: [
+        provideRouter([]),
+        provideHttpClient(),
+        provideHttpClientTesting()
+      ]
     }).compileComponents();
 
     fixture = TestBed.createComponent(Checkout);
     component = fixture.componentInstance;
-    await fixture.whenStable();
+    fixture.detectChanges();
   });
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should show an error when cart is empty', () => {
+    component.placeOrder();
+
+    expect(component.errorMessage).toBe('Your cart is empty.');
   });
 });
