@@ -12,6 +12,16 @@ using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAngular", policy =>
+    {
+        policy.WithOrigins("http://localhost:4200")
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
+
 // Register controllers
 builder.Services.AddControllers();
 
@@ -83,6 +93,8 @@ builder.Services.AddAuthorization();
 
 // Build application
 var app = builder.Build();
+
+app.UseCors("AllowAngular");
 
 await AdminSeeder.SeedAsync(
     app.Services,
