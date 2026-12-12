@@ -84,6 +84,10 @@ builder.Services.AddAuthorization();
 // Build application
 var app = builder.Build();
 
+await AdminSeeder.SeedAsync(
+    app.Services,
+    app.Configuration);
+
 app.UseMiddleware<GlobalExceptionMiddleware>();
 
 app.UseHttpsRedirection();
