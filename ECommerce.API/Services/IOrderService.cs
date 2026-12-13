@@ -9,8 +9,10 @@ public interface IOrderService
     CheckoutRequestDto request, int userId);
 
     Task<List<OrderResponseDto>> GetUserOrdersAsync(int userId);
+    Task<List<OrderResponseDto>> GetAllOrdersAsync();
 
     Task<OrderResponseDto?> GetOrderByIdAsync(int orderId, int userId);
     Task<bool> CancelOrderAsync(int orderId, int userId);
     Task<bool> UpdateOrderStatusAsync(int orderId, string newStatus);
 }
+

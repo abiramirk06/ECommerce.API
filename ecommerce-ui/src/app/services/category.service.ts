@@ -11,6 +11,11 @@ interface ApiResponse<T> {
   data: T;
 }
 
+export interface CategoryRequest {
+  categoryName: string;
+  description?: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -25,6 +30,35 @@ export class CategoryService {
       this.apiUrl
     ).pipe(
       map(response => response.data)
+    );
+  }
+
+  createCategory(category: CategoryRequest): Observable<Category> {
+    return this.http.post<ApiResponse<Category>>(
+      this.apiUrl,
+      category
+    ).pipe(
+      map(response => response.data)
+    );
+  }
+
+  updateCategory(
+    id: number,
+    category: CategoryRequest
+  ): Observable<void> {
+    return this.http.put<ApiResponse<null>>(
+      `${this.apiUrl}/${id}`,
+      category
+    ).pipe(
+      map(() => undefined)
+    );
+  }
+
+  deleteCategory(id: number): Observable<void> {
+    return this.http.delete<ApiResponse<null>>(
+      `${this.apiUrl}/${id}`
+    ).pipe(
+      map(() => undefined)
     );
   }
 }

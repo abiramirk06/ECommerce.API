@@ -128,6 +128,18 @@ public class OrderService : IOrderService
         return orders.Select(MapOrderToResponse).ToList();
     }
 
+    public async Task<List<OrderResponseDto>> GetAllOrdersAsync()
+    {
+        var orders = await _context.Orders
+            .Include(o => o.OrderItems)
+                .ThenInclude(i => i.Product)
+            .Include(o => o.Payment)
+            .OrderByDescending(o => o.OrderDate)
+            .ToListAsync();
+
+        return orders.Select(MapOrderToResponse).ToList();
+    }
+
     public async Task<OrderResponseDto?> GetOrderByIdAsync(
         int orderId, int userId)
     {

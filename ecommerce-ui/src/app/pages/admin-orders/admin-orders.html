@@ -1,0 +1,76 @@
+<div class="page-header">
+  <h2>Order Management</h2>
+  <p>View customer orders and manage their delivery status.</p>
+</div>
+
+<div class="message success" *ngIf="successMessage">
+  {{ successMessage }}
+</div>
+
+<div class="message error" *ngIf="errorMessage">
+  {{ errorMessage }}
+</div>
+
+<div *ngIf="loading" class="loading">
+  Loading orders...
+</div>
+
+<div *ngIf="!loading && orders.length === 0" class="empty-state">
+  No orders found.
+</div>
+
+<div class="orders-container" *ngIf="!loading && orders.length > 0">
+
+  <div class="order-card" *ngFor="let order of orders">
+
+    <div class="order-header">
+      <div>
+        <h3>Order #{{ order.orderId }}</h3>
+        <p>{{ order.orderDate | date:'medium' }}</p>
+      </div>
+
+      <span class="status" [ngClass]="order.orderStatus.toLowerCase()">
+        {{ order.orderStatus }}
+      </span>
+    </div>
+
+    <div class="order-details">
+      <p><strong>Total Amount:</strong> ₹{{ order.totalAmount }}</p>
+      <p><strong>Payment Status:</strong> {{ order.paymentStatus }}</p>
+      <p><strong>Delivery Address:</strong> {{ order.deliveryAddress }}</p>
+    </div>
+
+    <h4>Ordered Products</h4>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Quantity</th>
+          <th>Unit Price</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let item of order.items">
+          <td>{{ item.productName }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>₹{{ item.unitPrice }}</td>
+          <td>₹{{ item.subTotal }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <button
+      *ngIf="getNextStatus(order.orderStatus) as nextStatus"
+      (click)="updateStatus(order)">
+      Mark as {{ nextStatus }}
+    </button>
+
+    <p *ngIf="!getNextStatus(order.orderStatus)" class="completed">
+      No further status updates available.
+    </p>
+
+  </div>
+</div>

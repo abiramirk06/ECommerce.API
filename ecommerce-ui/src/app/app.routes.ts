@@ -12,6 +12,8 @@ import { AdminDashboard } from './pages/admin-dashboard/admin-dashboard';
 import { roleGuard } from './guards/role.guard';
 import { AdminProducts } from './pages/admin-products/admin-products';
 import { authGuard } from './guards/auth.guard';
+import { AdminCategories } from './pages/admin-categories/admin-categories';
+import { AdminOrders } from './pages/admin-orders/admin-orders';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -33,14 +35,28 @@ export const routes: Routes = [
 
   { path: 'login', component: Login },
   {
-  path: 'admin',
-  component: AdminDashboard,
+  path: 'admin/categories',
+  component: AdminCategories,
+  canActivate: [roleGuard],
+  data: { role: 'Admin' }
+},
+
+{
+  path: 'admin/products',
+  component: AdminProducts,
   canActivate: [roleGuard],
   data: { role: 'Admin' }
 },
 {
-  path: 'admin/products',
-  component: AdminProducts,
+  path: 'admin',
+  component: AdminDashboard,
+  canActivate: [roleGuard],
+  data: { role: 'Admin' },
+  pathMatch: 'full'
+},
+{
+  path: 'admin/orders',
+  component: AdminOrders,
   canActivate: [roleGuard],
   data: { role: 'Admin' }
 },

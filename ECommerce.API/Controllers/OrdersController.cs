@@ -71,6 +71,17 @@ public class OrdersController : ControllerBase
             orders, "Order history retrieved successfully."));
     }
 
+    [Authorize(Roles = "Admin")]
+    [HttpGet("all")]
+    public async Task<IActionResult> GetAllOrders()
+    {
+        var orders = await _orderService.GetAllOrdersAsync();
+
+        return Ok(ApiResponseHelper.Success(
+            orders,
+            "All orders retrieved successfully."));
+    }
+
     [HttpGet("{orderId}")]
     public async Task<IActionResult> GetOrderById(int orderId)
     {
