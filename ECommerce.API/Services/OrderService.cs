@@ -54,7 +54,14 @@ public class OrderService : IOrderService
                     throw new InvalidOperationException(
                         $"Product {item.ProductId} not found.");
 
-                if (product.StockQuantity < item.Quantity)
+                var inventory = await _context.Inventories
+    .FirstOrDefaultAsync(i => i.ProductId == product.ProductId);
+
+                if (inventory == null)
+                    throw new InvalidOperationException(
+                        $"Inventory not found for {product.ProductName}.");
+
+                if (inventory.AvailableStock < item.Quantity)
                     throw new InvalidOperationException(
                         $"Insufficient stock for {product.ProductName}.");
 
@@ -69,7 +76,8 @@ public class OrderService : IOrderService
 
                 order.TotalAmount += product.Price * item.Quantity;
 
-                product.StockQuantity -= item.Quantity;
+                inventory.AvailableStock -= item.Quantity;
+                inventory.LastUpdated = DateTime.UtcNow;
             }
 
             var payment = new Payment
@@ -202,12 +210,13 @@ public class OrderService : IOrderService
 
             foreach (var item in order.OrderItems)
             {
-                var product = await _context.Products
-                    .FirstOrDefaultAsync(p => p.ProductId == item.ProductId);
+                var inventory = await _context.Inventories
+     .FirstOrDefaultAsync(i => i.ProductId == item.ProductId);
 
-                if (product != null)
+                if (inventory != null)
                 {
-                    product.StockQuantity += item.Quantity;
+                    inventory.AvailableStock += item.Quantity;
+                    inventory.LastUpdated = DateTime.UtcNow;
                 }
             }
 

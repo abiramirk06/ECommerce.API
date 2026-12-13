@@ -14,6 +14,7 @@ import { AdminProducts } from './pages/admin-products/admin-products';
 import { authGuard } from './guards/auth.guard';
 import { AdminCategories } from './pages/admin-categories/admin-categories';
 import { AdminOrders } from './pages/admin-orders/admin-orders';
+import { AdminInventory } from './pages/admin-inventory/admin-inventory';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -60,6 +61,11 @@ export const routes: Routes = [
   canActivate: [roleGuard],
   data: { role: 'Admin' }
 },
-
+{
+  path: 'admin/inventory',
+  component: AdminInventory,
+  canActivate: [roleGuard],
+  data: { role: 'Admin' }
+},
   { path: '**', redirectTo: '' }
 ];

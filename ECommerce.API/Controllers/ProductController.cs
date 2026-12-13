@@ -31,7 +31,9 @@ public class ProductController : ControllerBase
             Description = p.Description,
             Price = p.Price,
             CategoryId = p.CategoryId,
-            CategoryName = p.Category?.CategoryName
+            CategoryName = p.Category?.CategoryName,
+            AvailableStock = p.Inventory?.AvailableStock ?? 0,
+            ReorderLevel = p.Inventory?.ReorderLevel ?? 0
         }).ToList();
 
         return Ok(ApiResponseHelper.Success(
@@ -55,7 +57,9 @@ public class ProductController : ControllerBase
             Description = product.Description,
             Price = product.Price,
             CategoryId = product.CategoryId,
-            CategoryName = product.Category?.CategoryName
+            CategoryName = product.Category?.CategoryName,
+            AvailableStock = product.Inventory?.AvailableStock ?? 0,
+            ReorderLevel = product.Inventory?.ReorderLevel ?? 0
         };
 
         return Ok(ApiResponseHelper.Success(
@@ -85,7 +89,9 @@ public class ProductController : ControllerBase
                 Description = created.Description,
                 Price = created.Price,
                 CategoryId = created.CategoryId,
-                CategoryName = created.Category?.CategoryName
+                CategoryName = created.Category?.CategoryName,
+                AvailableStock = created.Inventory?.AvailableStock ?? 0,
+                ReorderLevel = created.Inventory?.ReorderLevel ?? 0
             };
 
             return CreatedAtAction(

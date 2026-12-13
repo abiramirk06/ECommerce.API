@@ -25,8 +25,18 @@ public class GlobalExceptionMiddleware
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "An unexpected error occurred.");
+            _logger.LogError(
+                ex,
+                "Unhandled exception for {Method} {Path}",
+                context.Request.Method,
+                context.Request.Path);
 
+            if (context.Response.HasStarted)
+            {
+                throw;
+            }
+
+            context.Response.Clear();
             context.Response.StatusCode =
                 (int)HttpStatusCode.InternalServerError;
 
@@ -34,7 +44,7 @@ public class GlobalExceptionMiddleware
 
             var response = new
             {
-                statusCode = context.Response.StatusCode,
+                success = false,
                 message = "An unexpected error occurred. Please try again later."
             };
 

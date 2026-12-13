@@ -19,6 +19,7 @@ public class AppDbContext : DbContext
     public DbSet<Order> Orders { get; set; }
     public DbSet<OrderItem> OrderItems { get; set; }
     public DbSet<Payment> Payments { get; set; }
+    public DbSet<Inventory> Inventories { get; set; }
 
 
 
@@ -85,5 +86,16 @@ public class AppDbContext : DbContext
             .WithOne(o => o.Payment)
             .HasForeignKey<Payment>(p => p.OrderId)
             .OnDelete(DeleteBehavior.Cascade);
+
+        // Inventory configuration
+        modelBuilder.Entity<Inventory>()
+            .HasOne(i => i.Product)
+            .WithOne(p => p.Inventory)
+            .HasForeignKey<Inventory>(i => i.ProductId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<Inventory>()
+            .HasIndex(i => i.ProductId)
+            .IsUnique();
     }
 }

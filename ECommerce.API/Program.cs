@@ -1,9 +1,9 @@
 
 using ECommerce.API.Data;
+using ECommerce.API.Middleware;
 using ECommerce.API.Models;
 using ECommerce.API.Repositories;
 using ECommerce.API.Services;
-using ECommerce.API.Middleware;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -51,6 +51,10 @@ builder.Services.AddScoped<IOrderService, OrderService>();
 
 // JWT service
 builder.Services.AddScoped<IJwtService, JwtService>();
+
+builder.Services.AddScoped<IInventoryService, InventoryService>();
+
+builder.Services.AddScoped<IDashboardService, DashboardService>();
 
 // JWT configuration
 var jwtKey = builder.Configuration["Jwt:Key"]

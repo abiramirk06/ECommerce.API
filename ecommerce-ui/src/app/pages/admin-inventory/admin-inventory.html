@@ -1,0 +1,98 @@
+<div class="inventory-container">
+  <div class="page-header">
+    <div>
+      <h2>Inventory Management</h2>
+      <p>Monitor and update product stock levels.</p>
+    </div>
+  </div>
+
+  <div class="filters">
+    <button
+      [class.active]="filter === 'all'"
+      (click)="setFilter('all')">
+      All Products
+    </button>
+
+    <button
+      [class.active]="filter === 'low'"
+      (click)="setFilter('low')">
+      Low Stock
+    </button>
+
+    <button
+      [class.active]="filter === 'out'"
+      (click)="setFilter('out')">
+      Out of Stock
+    </button>
+  </div>
+
+  <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <p *ngIf="loading">Loading inventory...</p>
+
+  <div class="table-wrapper" *ngIf="!loading">
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Available Stock</th>
+          <th>Reorder Level</th>
+          <th>Status</th>
+          <th>Last Updated</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let item of filteredInventory">
+          <td>{{ item.productName }}</td>
+
+          <td>
+            <input
+              type="number"
+              min="0"
+              [(ngModel)]="item.availableStock">
+          </td>
+
+          <td>
+            <input
+              type="number"
+              min="0"
+              [(ngModel)]="item.reorderLevel">
+          </td>
+
+          <td>
+            <span class="status out" *ngIf="item.isOutOfStock">
+              Out of Stock
+            </span>
+
+            <span class="status low"
+              *ngIf="item.isLowStock && !item.isOutOfStock">
+              Low Stock
+            </span>
+
+            <span class="status available"
+              *ngIf="!item.isLowStock && !item.isOutOfStock">
+              Available
+            </span>
+          </td>
+
+          <td>{{ item.lastUpdated | date:'medium' }}</td>
+
+          <td>
+            <button class="save-button" (click)="updateStock(item)">
+              Save
+            </button>
+          </td>
+        </tr>
+
+        <tr *ngIf="filteredInventory.length === 0">
+          <td colspan="6" class="empty">
+            No inventory records found.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

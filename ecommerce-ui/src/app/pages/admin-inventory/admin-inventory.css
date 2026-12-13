@@ -1,0 +1,121 @@
+.inventory-container {
+  padding: 25px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.page-header h2 {
+  margin-bottom: 6px;
+}
+
+.page-header p {
+  color: #666;
+}
+
+.filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.filters button,
+.save-button {
+  padding: 9px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.filters button {
+  background: #e9e9e9;
+}
+
+.filters button.active {
+  background: #263b80;
+  color: white;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+th,
+td {
+  padding: 13px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+  white-space: nowrap;
+}
+
+th {
+  background: #f4f5f8;
+}
+
+td input {
+  width: 85px;
+  padding: 7px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.status {
+  padding: 5px 9px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+.status.available {
+  background: #d8f3dc;
+  color: #176b35;
+}
+
+.status.low {
+  background: #fff0c2;
+  color: #8a5a00;
+}
+
+.status.out {
+  background: #ffdada;
+  color: #a32121;
+}
+
+.save-button {
+  background: #263b80;
+  color: white;
+}
+
+.success {
+  color: green;
+  margin-bottom: 12px;
+}
+
+.error {
+  color: #c62828;
+  margin-bottom: 12px;
+}
+
+.empty {
+  text-align: center;
+  padding: 25px;
+  color: #777;
+}
+
+@media (max-width: 768px) {
+  .inventory-container {
+    padding: 12px;
+  }
+
+  .filters {
+    flex-wrap: wrap;
+  }
+}

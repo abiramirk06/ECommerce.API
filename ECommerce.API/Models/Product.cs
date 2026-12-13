@@ -1,5 +1,4 @@
-﻿
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ECommerce.API.Models;
@@ -20,8 +19,8 @@ public class Product
 
     public int CategoryId { get; set; }
 
-    // Navigation property
     public Category? Category { get; set; }
 
-    public int StockQuantity { get; set; }
+    // One-to-one Inventory relationship
+    public Inventory? Inventory { get; set; }
 }
